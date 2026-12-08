@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>山姥切国広と歩く 足利文化財謎解きめぐり（体験版）</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#9cc4ee;--sky2:#90b8e3;--gold:#e1d18b;--navy:#333366;--red:#ed5f42;--paper:#faf8f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:#cdd8ea;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--navy)}
+#stage{position:relative;height:100%;max-width:460px;margin:0 auto;overflow:hidden;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .55 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 18px 16px;overflow-y:auto;animation:in .45s ease-out both}
+.screen.out{animation:out .45s ease-in both;pointer-events:none}
+@keyframes in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes out{to{transform:translateX(-35%);opacity:0}}
+.lat{background-image:repeating-linear-gradient(0deg,transparent 0 13px,rgba(144,184,227,.75) 13px 14px),repeating-linear-gradient(60deg,transparent 0 13px,rgba(144,184,227,.75) 13px 14px),repeating-linear-gradient(120deg,transparent 0 13px,rgba(144,184,227,.75) 13px 14px)}
+.lat.g{background-image:repeating-linear-gradient(0deg,transparent 0 13px,rgba(225,209,139,.95) 13px 14px),repeating-linear-gradient(60deg,transparent 0 13px,rgba(225,209,139,.95) 13px 14px),repeating-linear-gradient(120deg,transparent 0 13px,rgba(225,209,139,.95) 13px 14px)}
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb.dot{border:3px dotted var(--navy);opacity:.7}
+/* title */
+.title{align-items:center;justify-content:space-between;text-align:center;overflow:hidden}
+.title h1{margin:22vh 0 0;font-size:clamp(30px,9vw,42px);line-height:1.6;letter-spacing:.14em;font-weight:500;position:relative}
+.title .sub{position:relative;font-size:13px;letter-spacing:.2em;margin-top:10px;color:#5b5b8c}
+.sword{position:relative;overflow:hidden;width:78%;margin:0 0 14vh;padding:16px 10px;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(100deg,#2b2b58,#3f3f7a 50%,#2b2b58);color:#f4efd8;font:inherit;font-size:22px;letter-spacing:.5em;text-indent:.5em;cursor:pointer;box-shadow:0 2px 0 var(--gold)}
+.sword::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.sword:focus-visible,.next:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* text screens */
+.about{justify-content:center}
+.about p{font-size:17px;line-height:2.1;margin:0 0 1em}
+.tag{display:inline-block;background:var(--sky);color:#fff;padding:3px 18px 3px 12px;border-radius:0 18px 18px 0;margin-left:-18px;margin-bottom:14px;font-size:15px;letter-spacing:.15em}
+.small{font-size:12px;color:#6a6a96;line-height:1.7}
+.next{align-self:flex-end;margin-top:auto;border:0;background:var(--red);color:#fff;font:inherit;font-size:16px;letter-spacing:.2em;padding:10px 22px;border-radius:999px;cursor:pointer}
+/* band */
+.band{justify-content:center;padding:0}
+.band div{background:var(--sky);color:#fff;text-align:center;font-size:clamp(30px,10vw,46px);letter-spacing:.3em;text-indent:.3em;padding:46px 0;position:relative;overflow:hidden}
+.band div::before{content:"";position:absolute;inset:0;opacity:.35}
+.band span{position:relative}
+/* talk */
+.place{margin:4px 0 12px;font-size:30px;font-weight:700;letter-spacing:.15em;border-left:6px solid var(--gold);padding-left:12px}
+.photo{position:relative;width:100%;aspect-ratio:3/2;border:3px solid #fff;box-shadow:0 0 0 1px var(--sky2);background:var(--sky);overflow:hidden;flex:none}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pat{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background-color:#e7f0fb}
+.pat span{background:var(--paper);padding:6px 20px;letter-spacing:.3em;font-size:18px;border:1px solid var(--gold)}
+.riddle{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:rgba(51,51,102,.92);color:#fff;text-align:center;padding:20px 14px;font-size:17px;line-height:1.9;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.dlg{display:flex;gap:10px;align-items:flex-end;margin-top:18px}
+.who img{width:84px;display:block}
+.badge{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:.05em;flex:none}
+.bub{flex:1;background:#fff;border:1px solid var(--sky2);border-radius:12px;padding:12px 14px;min-height:96px;font-size:16.5px;line-height:1.9}
+.bub b{display:block;font-size:12px;color:var(--red);letter-spacing:.15em;font-weight:500}
+/* quiz */
+.card{background:#fff;border:1px solid var(--sky2);border-radius:10px;padding:14px 16px;margin:0 0 14px;font-size:15px;line-height:1.9}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--sky2);border-radius:8px;padding:13px 16px;margin:9px 0;font:inherit;font-size:17px;color:var(--navy);cursor:pointer;min-height:48px}
+.opt.wrong{border-color:var(--red);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.clue{background:var(--gold);padding:2px 12px;border-radius:3px;font-size:14px;letter-spacing:.2em}
+.count{display:flex;gap:6px;margin:0 0 14px}.count i{flex:1;height:6px;background:#d8e3f3;border-radius:3px}.count i.on{background:var(--red)}
+/* map */
+.mapw{position:relative;flex:1;min-height:300px;border:3px solid #fff;box-shadow:0 0 0 1px var(--sky2);overflow:hidden}
+.mapw svg{width:100%;height:100%;display:block;transition:transform 1s ease-in,opacity .4s ease-in .6s}
+.mapw.zoom svg{transform:scale(8);opacity:0}
+@keyframes pulse{from{r:7;opacity:.9}to{r:22;opacity:0}}
+.pulse{animation:pulse 1.4s ease-out infinite}
+/* card result */
+.result{border:2px solid var(--gold);background:#fff;padding:18px;margin:12px 0;outline:1px solid var(--sky2);outline-offset:3px}
+.result h3{margin:0 0 6px;font-size:21px}
+.result dt{font-size:12px;color:var(--red);margin-top:10px;letter-spacing:.15em}.result dd{margin:0;font-size:15px;line-height:1.8}
+.ghost{display:block;width:100%;background:transparent;border:1px solid var(--sky2);border-radius:8px;padding:11px;margin:8px 0;font:inherit;color:var(--navy);cursor:pointer}
+.screen>*{flex-shrink:0}
+.swimg{height:84px;border-radius:12px;overflow:hidden;background:#000;border:2px solid #fff;box-shadow:0 0 0 1px var(--sky2)}
+.swimg img{display:block;width:100%;height:100%;object-fit:cover}
+.capw{padding:14px;background:#eaf2fb;margin:12px -4px 16px;border-radius:10px}
+.pc{background:#fffdf8;border:2px solid var(--gold);border-radius:20px;overflow:hidden;color:var(--navy);box-shadow:0 6px 18px rgba(51,51,102,.12)}
+.sea{background-color:#e6f0fb;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23b3d1f0' stroke-width='1'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='0' cy='10' r='13'/%3E%3Ccircle cx='0' cy='10' r='8'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='13'/%3E%3Ccircle cx='40' cy='10' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.pc-h{position:relative;text-align:center;padding:20px 14px 16px;border-bottom:2px solid var(--gold)}
+.pc-sub{line-height:1.6;font-size:11px;letter-spacing:.12em;color:#4d5b8f}
+.pc-big{font-size:44px;font-weight:700;letter-spacing:.22em;line-height:1.35;margin:4px 0 0;padding-left:.22em}
+.pc-rule{width:150px;height:3px;border-radius:2px;background:var(--gold);margin:2px auto 8px}
+.pc-date{font-size:12px;letter-spacing:.2em;color:#4d5b8f}
+.ring{position:absolute;right:12px;top:10px;width:54px;height:54px;border-radius:50%;border:2.5px solid var(--red);background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;line-height:1.25;transform:rotate(9deg)}
+.pc-b{padding:6px 16px 12px}
+.pill{display:inline-block;background:var(--sky2);color:#fff;border-radius:999px;padding:2px 14px;font-size:12px;letter-spacing:.15em;margin:14px 0 8px}
+.quote{background:#f8f4e4;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px}
+.q1{font-size:21px;font-weight:700;line-height:1.6}
+.q2{font-size:12.5px;line-height:1.8;color:#555b88;margin-top:4px}
+.stps{display:flex;justify-content:space-between;gap:2px}
+.stp{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;border:2.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;font-weight:700;transform:rotate(var(--r,0deg));animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.cap .stp{animation:none;opacity:1}
+@keyframes pop{from{transform:rotate(var(--r,0deg)) scale(2.2);opacity:0}to{transform:rotate(var(--r,0deg)) scale(1);opacity:1}}
+.cl{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7;margin:5px 0}
+.cl i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-style:normal;font-size:12px;text-align:center;line-height:20px;font-weight:700}
+.pm{display:flex;gap:8px;align-items:flex-end;margin-top:16px}
+.who2{flex:none}.who2 img{width:58px;display:block}.who2 .badge{width:46px;height:46px;font-size:13px}
+.bb{position:relative;flex:1;background:#e6f0fb;border:1.5px solid var(--sky2);border-radius:16px;padding:10px 12px;font-size:13.5px;line-height:1.85}
+.bb b{display:block;font-size:11px;letter-spacing:.15em;color:var(--red);margin-bottom:2px}
+.cc-note{font-size:10.5px;line-height:1.7;margin:12px 0 0;color:#7a7fa5}
+.pc-f{text-align:center;padding:12px 8px;border-top:2px solid var(--gold);font-size:15px;font-weight:700;letter-spacing:.1em}
+.ov{position:absolute;inset:0;z-index:20;background:rgba(30,35,70,.82);overflow-y:auto;padding:14px;animation:none}
+.ovb{position:relative;background:#fffdf8;border-radius:16px;padding:44px 14px 14px;min-height:50%}
+.ovb img{display:block;width:100%;border-radius:10px;margin:8px 0 12px;-webkit-touch-callout:default;user-select:auto}
+.ovt{margin:0;font-size:15px;line-height:1.8;text-align:center}
+.ovx{position:absolute;right:8px;top:6px;width:40px;height:40px;border:0;background:transparent;font-size:28px;color:var(--navy);cursor:pointer}
+.ovtx{font-size:12px;line-height:1.7;background:#eef3fb;border-radius:8px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;margin-bottom:6px;user-select:text}
+.shr{display:flex;gap:10px;align-items:stretch}.shr button{min-height:50px}
+.shr .next,.shr .ghost{flex:1;text-align:center;width:auto}
+.xb{flex:1;text-align:center;background:var(--navy);color:#fff;border-radius:999px;padding:10px 0;font-size:16px;letter-spacing:.15em;text-decoration:none;border:1px solid var(--gold)}
+.xb:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.stp{animation:none}.screen,.screen.out,.sword::after,.pulse,.opt.wrong{animation:none}.mapw svg{transition:none}}
+</style></head><body><div id="stage"></div>
+<script>
+var IMG=null;
+var stage=document.getElementById("stage");
+var SP=[
+{id:"gakko",name:"足利学校",img:"gakko",lines:["ここは足利学校。昔の足利を知るなら、まず見ておくといい。","展示や案内板に、何か書いてあるはずだ。"],fact:"日本最古の学校といわれる足利学校。展示や案内板によると、16世紀の初めには、全国から集まった生徒が三千人にのぼる学問の中心地でした。",q:"16世紀の初め、足利学校で学んでいた生徒は何人くらい？",o:["約30人","約300人","約3000人"],a:2,clue:"足利は、全国から人が学びに集まる学問の町だった"},
+{id:"banna",name:"鑁阿寺",img:"banna",lines:["足利氏にゆかりのある寺だ。","ここにも、手がかりがあるかもしれない。"],fact:"鑁阿寺（ばんなじ）は足利氏ゆかりの寺で、国宝の本堂があります。古い太刀が文化財として大切に残されています。",q:"鑁阿寺は、どの一族ゆかりの寺？",o:["徳川氏","足利氏","織田氏"],a:1,clue:"足利は、刀を大切にしてきた武家の町だった"},
+{id:"chorin",name:"長林寺",img:"chorin",lines:["ここは、俺を作らせた領主の一族の寺だ。","……あんたなら、何か気づくだろう。"],fact:"長林寺（ちょうりんじ）は、足利を治めた長尾氏が、代々の菩提所（お墓のある寺）にしていた寺です。",q:"長林寺を代々の菩提所にしていたのは？",o:["長尾氏","北条氏","上杉氏"],a:0,clue:"足利の領主・長尾氏は、この町に根を下ろしていた"}];
+var HYP=[
+{k:"A",t:"学びの場に惹かれて来た",from:"足利学校",line:"学問の町、か。刀を打つ人間でも、知りたいことはあるだろうな。……あんたの推理、嫌いじゃない。",card:"国広は、全国から人が集まる学びの場・足利に惹かれて来た。"},
+{k:"B",t:"領主が名工を招いて、作らせた",from:"長林寺",line:"領主に望まれて、ここで打った……そう考えるのか。そう言われると、悪い気はしない。少しだけ、な。",card:"国広は、足利の領主・長尾氏に招かれて、この町で刀を作った。"},
+{k:"C",t:"刀を大切にする武家の町だった",from:"鑁阿寺",line:"刀が大事にされる町、か。……そういう場所で打たれたなら、少しは胸を張ってもいいのかもしれない。",card:"国広は、刀を大切にする武家の町・足利だから、ここで刀を作った。"}];
+HYP[0].short="学びの町・足利に惹かれて来た";HYP[0].msg="足利学校のことを、ちゃんと見ていったんだな。学ぶ場所に惹かれて来た、か……俺には少し、眩しい考えだ。また、この町に来てくれ。";
+HYP[1].short="領主・長尾氏に招かれて作った";HYP[1].msg="領主に望まれて、ここで打った……あんたがそう考えてくれたなら、俺はそれでいい。足利の町も、少しは好きになってくれたか？";
+HYP[2].short="刀を大切にする武家の町だったから作った";HYP[2].msg="刀が大事にされる町……そう言ってもらえると、悪い気はしない。足利を歩いてくれて、感謝する。また会おう。";
+HYP[0].why="全国から人が集まる学びの場・足利に、国広も惹かれて来たのかもしれない。";HYP[1].why="足利を治める領主・長尾氏が、国広の腕を見込んで招き、一振りの作刀を託した。";HYP[2].why="刀を大切にしてきた武家の町・足利だからこそ、国広はここで刀を作ったのかもしれない。";
+var S=[{t:"title"},{t:"about"},{t:"band",n:"太平記館"},
+{t:"talk",img:"taiheiki",n:"太平記館",L:["……ここが、足利か。","俺を作った刀工は、この町にゆかりがあるらしい。","ただ、その刀工は、もともと九州の出身だ。",{r:"九州出身の刀工・国広は、<br>なぜ遠い足利に来て作刀したのか？"},"……俺にもわからない。あんたの足で、確かめてきてくれ。"]}];
+SP.forEach(function(s){S.push({t:"map",to:s.id},{t:"band",n:s.name},{t:"talk",img:s.img,n:s.name,L:s.lines},{t:"quiz",sp:s},{t:"clue",sp:s})});
+S.push({t:"think"},{t:"map",to:"museum"},{t:"band",n:"美術館"},{t:"talk",img:"museum",n:"足利市立美術館",L:["……着いたな。ここに、俺がいる。","あんたの推理、聞かせてもらおう。"]},{t:"react"},{t:"sword"});
+var st={i:0,got:[],pick:0,timer:0};
+function ph(k,l){return IMG&&IMG[k]?'<img src="'+IMG[k]+'" alt="'+l+'">':'<div class="pat lat"><span>'+l+'</span></div>'}
+function chibi(){return IMG&&IMG.chibi?'<img src="'+IMG.chibi+'" alt="山姥切国広">':'<div class="badge">国広</div>'}
+function mk(h,c){var d=document.createElement("section");d.className="screen "+(c||"");d.innerHTML=h;return d}
+function show(d){var o=stage.querySelector(".screen:not(.out)");stage.appendChild(d);if(o){o.classList.add("out");setTimeout(function(){o.remove()},480)}}
+function nx(){clearTimeout(st.timer);st.i++;run()}
+function q(d,s){return d.querySelector(s)}
+function orb(c,w,x,y,extra){return '<div class="orb '+c+'" style="width:'+w+'px;height:'+w+'px;'+x+y+(extra||"")+'"></div>'}
+var PIN={taiheiki:[170,230],gakko:[205,195],banna:[150,185],chorin:[255,95],museum:[95,310]},NAME={taiheiki:"太平記館",gakko:"足利学校",banna:"鑁阿寺",chorin:"長林寺",museum:"足利市立美術館"};
+function mapSvg(to){var p=PIN[to],h='<svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice"><rect width="360" height="420" fill="#eaf2fb"/><path d="M0 330 C90 300 150 360 240 330 S340 300 360 310 L360 360 C300 350 250 390 160 380 S50 350 0 375Z" fill="#b9d4f1"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M0 150 L360 120"/><path d="M130 0 L190 420"/><path d="M0 250 L360 215"/></g><g stroke="#fff" stroke-width="4" fill="none"><path d="M60 0 L40 420"/><path d="M280 0 L300 300"/><path d="M0 70 L360 40"/></g><g fill="#cfe3c6"><rect x="215" y="150" width="50" height="38" rx="6"/><rect x="40" y="170" width="60" height="45" rx="6"/><rect x="70" y="270" width="48" height="30" rx="6"/></g>';
+for(var k in PIN){var a=PIN[k],on=k===to;h+=on?'<circle class="pulse" cx="'+a[0]+'" cy="'+a[1]+'" r="7" fill="#ed5f42"/><path d="M'+a[0]+' '+(a[1]+2)+' l-9 -22 a10 10 0 1 1 18 0z" fill="#ed5f42"/><circle cx="'+a[0]+'" cy="'+(a[1]-20)+'" r="4" fill="#fff"/>':'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4.5" fill="#333366" opacity=".55"/>';h+='<text x="'+(a[0]+(on?14:8))+'" y="'+(a[1]+(on?-14:4))+'" font-size="'+(on?15:11)+'" fill="#333366" font-weight="'+(on?700:400)+'">'+NAME[k]+'</text>'}
+return h+'</svg>'}
+function cp0(){}
+function cp(t,d,ok){var m=q(d,"#msg");copyText(t,function(){m.textContent=ok||"コピーしました。SNSに貼り付けてね。"},function(){m.textContent="コピーできませんでした。スクリーンショットで保存してね。"})}
+var DL=null;try{if(window.claude&&claude.use)claude.use("downloads").then(function(x){DL=x},function(){})}catch(e){}
+function copyText(t,ok,ng){var f=function(){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();var r=document.execCommand("copy");a.remove();r?ok():ng()}catch(e){ng()}};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,f);return}}catch(e){}f()}
+function cardImg(h,ds,cb){var W=540,SC=2,F='"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif',NV="#333366",RD="#ed5f42",GD="#e1d18b",SK="#90b8e3",chb=null,pat=null;
+function fnt(w,s){return w+" "+s+"px "+F}
+function mkPat(){var t=document.createElement("canvas");t.width=80;t.height=40;var x=t.getContext("2d");x.scale(2,2);x.strokeStyle="#b3d1f0";x.lineWidth=1;[[20,20],[0,10],[40,10]].forEach(function(p){[18,13,8].forEach(function(r){x.beginPath();x.arc(p[0],p[1],r,0,7);x.stroke()})});return t}
+function sea(c,x,y,w,h){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle="#e6f0fb";c.fillRect(x*SC,y*SC,w*SC,h*SC);if(!pat)pat=c.createPattern(mkPat(),"repeat");c.fillStyle=pat;c.fillRect(x*SC,y*SC,w*SC,h*SC);c.restore()}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wr(c,t,mw){var o=[],cur="";for(var i=0;i<t.length;i++){var ch=t[i];if(ch==="\n"){o.push(cur);cur="";continue}if(cur&&c.measureText(cur+ch).width>mw){o.push(cur);cur=ch}else cur+=ch}if(cur)o.push(cur);return o}
+function sp(c,t,cx,y,s){var ws=[],tot=0;for(var i=0;i<t.length;i++){var w=c.measureText(t[i]).width;ws.push(w);tot+=w}tot+=s*(t.length-1);var x=cx-tot/2;c.textAlign="left";for(var j=0;j<t.length;j++){c.fillText(t[j],x,y);x+=ws[j]+s}c.textAlign="center"}
+function paint(c,H,cardH){c.setTransform(SC,0,0,SC,0,0);c.textBaseline="alphabetic";c.fillStyle="#eaf2fb";c.fillRect(0,0,W,H);
+var x0=14,y0=14,px=36,iw=W-72,y;c.save();rr(c,x0,y0,W-28,cardH,28);c.fillStyle="#fffdf8";c.fill();c.clip();
+sea(c,x0,y0,W-28,160);c.fillStyle=GD;c.fillRect(x0,y0+158,W-28,2);
+c.textAlign="center";c.fillStyle="#4d5b8f";c.font=fnt(500,11);sp(c,"山姥切国広と歩く",270,y0+28,1.6);sp(c,"足利文化財謎解きめぐり",270,y0+45,1.6);
+c.fillStyle=NV;c.font=fnt(700,46);sp(c,"足利踏破",270,y0+100,12);c.fillStyle=GD;c.fillRect(195,y0+112,150,3);
+c.fillStyle="#4d5b8f";c.font=fnt(500,12);sp(c,ds+"　踏破の証",270,y0+138,2.4);
+c.save();c.translate(470,y0+44);c.rotate(9*Math.PI/180);c.beginPath();c.arc(0,0,27,0,7);c.fillStyle="#fff";c.fill();c.lineWidth=2.5;c.strokeStyle=RD;c.stroke();c.fillStyle=RD;c.font=fnt(700,13);c.fillText("足利",0,-2);c.fillText("踏破",0,13);c.restore();
+y=y0+160;
+function pill(t){y+=16;c.font=fnt(500,12);var w=c.measureText(t).width+t.length*1.8+28;rr(c,px,y,w,22,11);c.fillStyle=SK;c.fill();c.fillStyle="#fff";sp(c,t,px+w/2,y+15,1.8);c.textAlign="left";y+=22+9}
+c.textAlign="left";
+pill("わたしの推理");
+c.font=fnt(700,21);var l1=wr(c,"「"+h.short+"」",iw-28);c.font=fnt(500,12.5);var l2=wr(c,h.why,iw-28),bh=14+l1.length*32+4+l2.length*21+10;
+rr(c,px,y,iw,bh,14);c.fillStyle="#f8f4e4";c.fill();c.lineWidth=1.5;c.strokeStyle=GD;c.stroke();
+var ty=y+14;c.fillStyle=NV;c.font=fnt(700,21);l1.forEach(function(s){ty+=26;c.fillText(s,px+14,ty);ty+=6});ty+=4;c.fillStyle="#555b88";c.font=fnt(500,12.5);l2.forEach(function(s){ty+=15;c.fillText(s,px+14,ty);ty+=6});y+=bh;
+pill("巡った足利の文化財");
+var cy=y+31,nm=[["太平","記館",12],["足利","学校",12],["鑁阿寺","",12],["長林寺","",12],["足利市立","美術館",10]],rot=[-7,5,-4,7,-5];
+nm.forEach(function(n,i){c.save();c.translate(px+29+i*(iw-58)/4,cy);c.rotate(rot[i]*Math.PI/180);c.beginPath();c.arc(0,0,29,0,7);c.fillStyle="#fff";c.fill();c.lineWidth=2.5;c.strokeStyle=RD;c.stroke();c.fillStyle=RD;c.font=fnt(700,n[2]);c.textAlign="center";if(n[1]){c.fillText(n[0],0,-3);c.fillText(n[1],0,n[2]+1)}else c.fillText(n[0],0,4);c.restore()});
+y+=62;
+pill("集めた手がかり");c.font=fnt(500,13);
+SP.forEach(function(s,i){var ls=wr(c,s.clue,iw-30),rh=ls.length*21+4;c.beginPath();c.arc(px+10,y+11,10,0,7);c.fillStyle=GD;c.fill();c.fillStyle=NV;c.font=fnt(700,12);c.textAlign="center";c.fillText(String(i+1),px+10,y+15.5);c.textAlign="left";c.font=fnt(500,13);ls.forEach(function(t,k){c.fillText(t,px+30,y+16+k*21)});y+=rh+4});
+y+=12;
+var bx=px+66,bw=iw-66,mt="山姥切国広より";c.font=fnt(500,13.5);var ml=wr(c,h.msg,bw-26),bH=10+18+ml.length*24+10,cw=58,ch=chb?chb.height/chb.width*cw:46,blk=Math.max(bH,ch);
+rr(c,bx,y+blk-bH,bw,bH,16);c.fillStyle="#e6f0fb";c.fill();c.lineWidth=1.5;c.strokeStyle=SK;c.stroke();
+c.fillStyle=RD;c.font=fnt(500,11);sp(c,mt,bx+13+c.measureText(mt).width/2+mt.length*.8,y+blk-bH+23,1.6);c.textAlign="left";c.fillStyle=NV;c.font=fnt(500,13.5);ml.forEach(function(t,k){c.fillText(t,bx+13,y+blk-bH+46+k*24)});
+if(chb)c.drawImage(chb,px,y+blk-ch,cw,ch);else{c.beginPath();c.arc(px+23,y+blk-23,23,0,7);c.fillStyle=NV;c.fill();c.fillStyle=GD;c.font=fnt(500,13);c.textAlign="center";c.fillText("国広",px+23,y+blk-18);c.textAlign="left"}
+y+=blk+14;
+c.font=fnt(500,10.5);c.fillStyle="#7a7fa5";wr(c,"国広が足利に来た理由は、史実で確定していません。これはあなたの推理です。",iw).forEach(function(t,k){c.fillText(t,px,y+12+k*17)});y+=17+16;
+sea(c,x0,y,W-28,50);c.fillStyle=GD;c.fillRect(x0,y,W-28,2);c.fillStyle=NV;c.font=fnt(700,15);c.textAlign="center";sp(c,"✦ 刀に会いにきて、町に出会った。✦",270,y+31,1.5);
+var bot=y+50;c.restore();rr(c,x0,y0,W-28,bot-y0,28);c.lineWidth=3;c.strokeStyle=GD;c.stroke();return bot}
+function go(){var t=document.createElement("canvas");t.width=W*SC;t.height=3600*SC;var b1=paint(t.getContext("2d"),3600,3400),H=b1+14,cv=document.createElement("canvas");cv.width=W*SC;cv.height=H*SC;paint(cv.getContext("2d"),H,b1-14);try{cv.toBlob(function(b){cb(b)},"image/png")}catch(e){cb(null)}}
+function withImg(){if(!(IMG&&IMG.chibi)){go();return}var im=new Image();im.onload=function(){chb=im;go()};im.onerror=go;im.src=IMG.chibi}
+var d1=false,fin=function(){if(!d1){d1=true;withImg()}};
+try{if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('700 46px "Shippori Mincho"',"足利踏破"),document.fonts.load('500 14px "Shippori Mincho"',"足利")]).then(fin,fin)}else fin()}catch(e){fin()}setTimeout(fin,1500)}
+function run(){var s=S[st.i],d;
+if(s.t==="title"){d=mk('<div class="orb lat g" style="width:260px;height:260px;left:-90px;top:-100px"></div><div class="orb lat" style="width:240px;height:240px;right:-90px;top:-70px"></div><div class="orb lat" style="width:240px;height:240px;left:-100px;bottom:-70px"></div><div class="orb lat g" style="width:260px;height:260px;right:-100px;bottom:-110px"></div><div class="orb dot" style="width:210px;height:210px;right:-60px;top:20px"></div><div class="orb dot" style="width:200px;height:200px;left:-70px;bottom:40px"></div><h1>山姥切国広と歩く<br>足利文化財<br>謎解きめぐり</h1><div class="sub">体験版</div><button class="sword">スタート</button>',"title");q(d,".sword").onclick=nx}
+else if(s.t==="about"){d=mk('<div class="about"><span class="tag">この体験版について</span><p>これは、観光ツアー企画「山姥切国広と歩く 足利文化財謎解きめぐり」の体験版です。</p><p>足利の3か所をめぐり、手がかりを集めて、あなたの推理を選びます。正解を当てるテストではありません。選んだ推理で、国広の反応が変わります。</p><p class="small">授業課題の架空企画です。実在の団体・運営会社とは関係ありません。地図はイメージです。</p></div><button class="next">次へ</button>');q(d,".next").onclick=nx}
+else if(s.t==="band"){d=mk('<div class="lat"><span>'+s.n+'</span></div>',"band");d.onclick=nx;st.timer=setTimeout(nx,1500)}
+else if(s.t==="talk"){var k=0;d=mk('<h2 class="place">'+s.n+'</h2><div class="photo">'+ph(s.img,s.n)+'<div class="riddle" hidden></div></div><div class="dlg"><div class="who">'+chibi()+'</div><div class="bub"><b>山姥切国広</b><span class="tx"></span></div></div><button class="next">次へ</button>');
+var up=function(){var l=s.L[k],r=q(d,".riddle"),b=q(d,".bub");if(typeof l==="object"){r.hidden=false;r.innerHTML=l.r;b.style.visibility="hidden"}else{r.hidden=true;b.style.visibility="visible";q(d,".tx").textContent=l}};up();
+q(d,".next").onclick=function(){k++;if(k>=s.L.length)nx();else up()}}
+else if(s.t==="map"){d=mk('<span class="tag">次の行き先</span><div class="mapw">'+mapSvg(s.to)+'</div><p class="small">地図はイメージです。</p><button class="next">'+NAME[s.to]+'へ向かう</button>');var w=q(d,".mapw"),a=PIN[s.to];q(d,"svg").style.transformOrigin=(a[0]/360*100)+"% "+((a[1]-20)/420*100)+"%";q(d,".next").onclick=function(){w.classList.add("zoom");setTimeout(nx,1000)}}
+else if(s.t==="quiz"){var sp=s.sp;d=mk('<h2 class="place">'+sp.name+'</h2><div class="card">'+sp.fact+'</div><p style="font-size:17px;margin:4px 0 6px"><b>'+sp.q+'</b></p><div class="opts"></div>');
+sp.o.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=function(){if(i===sp.a){st.got.push(sp.id);nx()}else{b.classList.add("wrong");b.textContent=o+"　もう一度、説明を読み返してみよう"}};q(d,".opts").appendChild(b)})}
+else if(s.t==="clue"){var c="";for(var j=0;j<3;j++)c+='<i class="'+(j<st.got.length?"on":"")+'"></i>';d=mk('<div class="count">'+c+'</div><p><span class="clue">手がかり入手</span></p><div class="card" style="font-size:19px"><b>'+s.sp.clue+'</b></div><div class="dlg"><div class="who">'+chibi()+'</div><div class="bub"><b>山姥切国広</b>'+(st.got.length<3?"……それが、手がかりになるのか。次も頼む。":"……三つ、揃ったな。あんたは、どう考える？")+'</div></div><button class="next">次へ</button>');q(d,".next").onclick=nx}
+else if(s.t==="think"){d=mk('<span class="tag">推理</span><h2 style="margin:0 0 6px;font-size:22px;line-height:1.7">九州出身の刀工は、<br>なぜ足利にいたのか。</h2><p class="small">一番、納得する推理を選んでください。</p><div class="opts"></div>');HYP.forEach(function(h,i){var b=document.createElement("button");b.className="opt";b.innerHTML="<b>"+h.k+"：</b>"+h.t+'<br><span class="small">手がかり：'+h.from+"</span>";b.onclick=function(){st.pick=i;nx()};q(d,".opts").appendChild(b)})}
+else if(s.t==="react"){var h=HYP[st.pick];d=mk('<h2 class="place">足利市立美術館</h2><div class="photo">'+ph("exhibit","展示室")+'</div><div class="dlg"><div class="who">'+chibi()+'</div><div class="bub"><b>山姥切国広</b>'+h.line+'</div></div><button class="next">次へ</button>');q(d,".next").onclick=nx}
+else if(s.t==="sword"){st.blob=null;var h2=HYP[st.pick],dt=new Date(),ds=dt.getFullYear()+"."+(dt.getMonth()+1)+"."+dt.getDate(),sw=IMG&&IMG.sword?'<img src="'+IMG.sword+'" alt="山姥切国広">':'<svg viewBox="0 0 360 110" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect width="360" height="110" fill="#000"/><path d="M20 66 Q180 34 340 58 L336 64 Q180 46 24 74Z" fill="#c9d1de"/><path d="M20 66 L70 63 L70 69 L24 74Z" fill="#8a7a5a"/></svg>';
+var stp=[["太平<br>記館",12],["足利<br>学校",12],["鑁阿寺",12],["長林寺",12],["足利市立<br>美術館",10]].map(function(x,n){return '<div class="stp" style="--r:'+[-7,5,-4,7,-5][n]+'deg;font-size:'+x[1]+'px;animation-delay:'+(.4+n*.3)+'s">'+x[0]+'</div>'}).join(""),
+cl=SP.map(function(x,n){return '<div class="cl"><i>'+(n+1)+'</i><span>'+x.clue+'</span></div>'}).join(""),txt="足利踏破！わたしの推理は「"+h2.short+"」\n#山姥切国広と歩く足利文化財謎解きめぐり（授業課題の架空企画）",u=location.href;
+st.tok=(st.tok||0)+1;st.pend=null;d=mk('<div class="swimg">'+sw+'</div><p style="margin:8px 4px 0;font-size:14px;line-height:1.8">推理を終えたあとなので、刀の見え方が変わっているはずです。</p><div class="capw" id="cap"><div class="pc"><div class="pc-h sea"><div class="pc-sub">山姥切国広と歩く<br>足利文化財謎解きめぐり</div><div class="pc-big">足利踏破</div><div class="pc-rule"></div><div class="pc-date">'+ds+'　踏破の証</div><div class="ring">足利<br>踏破</div></div><div class="pc-b"><div class="pill">わたしの推理</div><div class="quote"><div class="q1">「'+h2.short+'」</div><div class="q2">'+h2.why+'</div></div><div class="pill">巡った足利の文化財</div><div class="stps">'+stp+'</div><div class="pill">集めた手がかり</div>'+cl+'<div class="pm"><div class="who2">'+chibi()+'</div><div class="bb"><b>山姥切国広より</b>'+h2.msg+'</div></div><p class="cc-note">国広が足利に来た理由は、史実で確定していません。これはあなたの推理です。</p></div><div class="pc-f sea"><span>✦ 刀に会いにきて、町に出会った。✦</span></div></div></div><div class="shr"><button class="next" id="sh" style="margin:0">カードをシェア</button><button class="ghost" id="cp" style="margin:0">文面をコピー</button></div><p class="small" id="msg" style="min-height:1.6em;margin:8px 0">ボタン1つで、画像と文面とリンクをシェアできます。</p><button class="ghost" id="ag">別の推理も試す</button><button class="ghost" id="rs">はじめから</button><p class="small">授業課題の架空企画です。</p>');
+function mkImg(cb){if(st.blob){cb(st.blob);return}if(st.pend){st.pend.push(cb);return}st.pend=[cb];var tk=st.tok;cardImg(h2,ds,function(b){if(st.tok!==tk)return;st.blob=b;var a=st.pend||[];st.pend=null;a.forEach(function(f){f(b)})})}
+mkImg(function(){});
+function ov(b){var o=document.createElement("div");o.className="ov";o.innerHTML='<div class="ovb"><button class="ovx" aria-label="閉じる">×</button><p class="ovt">'+(b?(DL?'下のボタンで画像を保存してね。<br>投稿に添付して使えます。':'画像を長押しして、保存してね。<br>そのまま投稿に使えます。'):'画像を作れませんでした。スクリーンショットで保存してね。')+'</p>'+(b&&DL?'<button class="next" id="osv" style="width:100%;margin:0 0 6px;text-align:center">画像を保存する</button>':'')+(b?'<img src="'+URL.createObjectURL(b)+'" alt="足利踏破カード">':'')+'<div class="ovtx"></div><p class="small ovs"></p><div class="shr"><button class="next" id="ocp" style="margin:0">文面をコピー</button><a class="xb" id="ox" target="_blank" rel="noopener">Xで投稿</a></div><p class="small">Xの投稿画面には画像を自動で付けられません。先に画像を保存して、投稿画面で添付してね。</p></div>';
+q(o,".ovtx").textContent=txt+"\n"+u;q(o,"#ox").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(u);
+var ok=function(){q(o,".ovs").textContent="文面とリンクをコピーしました。投稿に貼り付けてね。"},ng=function(){q(o,".ovs").textContent="上の文面を長押ししてコピーしてね。"};
+q(o,"#ocp").onclick=function(){copyText(txt+"\n"+u,ok,ng)};var sv=q(o,"#osv");if(sv)sv.onclick=function(){DL.save({filename:"ashikaga-card.png",data:b}).then(function(){q(o,".ovs").textContent="画像を保存しました。文面は、コピー済みです。"},function(e){q(o,".ovs").textContent=(e&&e.code==="declined")?"":"保存できませんでした。画像を長押しして保存してね。"})};q(o,".ovx").onclick=function(){o.remove()};stage.appendChild(o);copyText(txt+"\n"+u,ok,ng)}
+q(d,"#sh").onclick=function(){var m=q(d,"#msg");if(!st.blob)m.textContent="画像を準備しています…";mkImg(function(b){m.textContent="";var f=b&&new File([b],"ashikaga-card.png",{type:"image/png"});
+if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"足利踏破カード",text:txt+"\n"+u}).catch(function(e){if(!e||e.name!=="AbortError")ov(b)})}else ov(b)})};
+q(d,"#cp").onclick=function(){cp(txt+"\n"+u,d)};
+q(d,"#ag").onclick=function(){st.i=S.findIndex(function(x){return x.t==="think"});run()};q(d,"#rs").onclick=function(){st={i:0,got:[],pick:0,timer:0};run()}}
+show(d);var sc=d.scrollTop}
+run();
+</script></body></html>
